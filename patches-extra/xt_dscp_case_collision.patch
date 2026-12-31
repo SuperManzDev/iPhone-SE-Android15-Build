@@ -1,0 +1,19 @@
+diff --git a/include/uapi/linux/netfilter/xt_dscp.h b/include/uapi/linux/netfilter/xt_dscp.h
+index 223d635e8..ceccbe7d6 100644
+--- a/include/uapi/linux/netfilter/xt_dscp.h
++++ b/include/uapi/linux/netfilter/xt_dscp.h
+@@ -11,9 +11,13 @@
+ */
+ #ifndef _XT_DSCP_TARGET_H
+ #define _XT_DSCP_TARGET_H
+-#include <linux/netfilter/xt_dscp.h>
+ #include <linux/types.h>
+ 
++#define XT_DSCP_MASK	0xfc	/* 11111100 */
++#define XT_DSCP_SHIFT	2
++#define XT_DSCP_MAX	0x3f	/* 00111111 */
++
++
+ /* target info */
+ struct xt_DSCP_info {
+ 	__u8 dscp;
